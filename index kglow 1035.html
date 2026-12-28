@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#174b37">
+
+<title>KGlow Skincare &amp; Spa</title>
+
+<style>
+
+:root{--green:#174b37;--green2:#236348;--cream:#fbf8f0;--gold:#b99a58;--ink:#20342a;--muted:#68766e;--white:#fff;--line:#e8e3d8}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+
+button,input,select{font:inherit}
+
+button{cursor:pointer}
+
+.wrap{width:min(1160px,92%);margin:auto}
+
+.topline{background:var(--green);color:white;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.08em}
+
+header{background:#fffdf8;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+
+.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+.brand{font-family:Georgia,serif;font-size:25px;color:var(--green);font-weight:bold;text-decoration:none;display:flex;align-items:center;gap:10px}
+
+.brand small{display:block;font:10px Arial;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-top:3px}
+
+.site-logo{width:54px;height:54px;object-fit:contain}
+
+.brand-fallback{display:block}
+
+.welcome-logo{margin:0 auto 18px;width:112px;height:112px}
+
+.welcome-logo img{width:100%;height:100%;object-fit:contain}
+
+.head-actions{display:flex;gap:8px;align-items:center}
+
+.btn{border:0;border-radius:999px;padding:12px 19px;background:var(--green);color:white;font-weight:700}
+
+.btn:hover{background:var(--green2)}
+
+.btn.light{background:#f0eee6;color:var(--green)}
+
+.btn.gold{background:var(--gold);color:#fff}
+
+.btn.outline{background:transparent;color:var(--green);border:1px solid var(--green)}
+
+.btn.small{padding:9px 14px;font-size:13px}
+
+.hero{padding:58px 0 38px;text-align:center;background:linear-gradient(135deg,#f8f3e8,#fffdf8)}
+
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:bold}
+
+.hero h1{font:clamp(34px,6vw,58px) Georgia,serif;color:var(--green);margin:13px auto;max-width:800px}
+
+.hero p{max-width:620px;margin:0 auto 24px;color:var(--muted);line-height:1.7}
+
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:28px auto}
+
+.choice{min-height:230px;border-radius:20px;padding:30px 24px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;color:white;background:linear-gradient(135deg,#174b37,#39745a)}
+
+
+.choice:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#ffffff33,transparent 42%)}
+
+.choice>*{position:relative}
+
+.choice .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+
+.choice h2{font:30px Georgia,serif;margin:9px 0}
+
+.choice p{color:#fff;opacity:.9;margin:0 0 17px;line-height:1.5}
+
+.choice .btn{align-self:flex-start;background:white;color:var(--green)}
+
+
+.section{padding:32px 0 60px}
+
+.section-head{text-align:center;margin:8px 0 28px}
+
+.section-head h2{font:clamp(27px,4vw,40px) Georgia,serif;color:var(--green);margin:8px 0}
+
+.section-head p{color:var(--muted);line-height:1.6}
+
+.backline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+
+.back{border:0;background:transparent;color:var(--green);font-weight:bold;padding:9px 0}
+
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+
+.category{border:1px solid var(--line);background:white;border-radius:15px;padding:22px;text-align:left;min-height:112px;box-shadow:0 5px 18px #24382b08}
+
+.category strong{display:block;color:var(--green);font:21px Georgia,serif;margin-bottom:8px}
+
+.category span{color:var(--muted);font-size:13px}
+
+.category:hover{border-color:var(--gold);transform:translateY(-2px)}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+
+.card img{width:100%;height:auto;object-fit:contain;display:block;background:#e9e5da}
+
+.card-body{padding:17px;display:flex;flex-direction:column;gap:9px;flex:1}
+
+.card h3{font:21px Georgia,serif;color:var(--green);margin:0}
+
+.desc{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+
+.price{font-weight:bold;color:var(--green);font-size:18px}
+
+.old-price{font-size:13px;color:#8c8c84;text-decoration:line-through;margin-right:7px;font-weight:normal}
+
+
+.card .btn{width:100%;margin-top:auto}
+
+.pill{display:inline-block;background:#f5eee0;color:#876c36;border-radius:999px;padding:5px 9px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;align-self:flex-start}
+
+.hidden{display:none!important}
+
+.cart-float{position:fixed;right:18px;bottom:18px;z-index:15;box-shadow:0 8px 24px #0003}
+
+.cart-count{display:inline-grid;place-items:center;background:var(--gold);color:#fff;width:22px;height:22px;border-radius:50%;margin-left:6px;font-size:12px}
+
+.overlay{position:fixed;inset:0;background:#14251dcc;z-index:30;display:none;align-items:center;justify-content:center;padding:14px}
+
+.overlay.show{display:flex}
+
+.modal{background:#fffdf8;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:24px}
+
+.modal h2{font:28px Georgia,serif;color:var(--green);margin:0 0 14px}
+
+.modal label{display:block;font-size:13px;font-weight:bold;color:var(--green);margin:13px 0 6px}
+
+.modal input,.modal select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:white}
+
+.modal .close{float:right;border:0;background:#eee9df;border-radius:50%;width:32px;height:32px}
+
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+
+.muted{color:var(--muted);font-size:13px;line-height:1.55}
+
+.account{background:#f2efe6;padding:14px;border-radius:12px;line-height:1.8;margin:14px 0;font-size:14px}
+
+.account strong{color:var(--green)}
+
+.notice{background:#fff4dc;border-left:3px solid var(--gold);padding:11px 13px;border-radius:7px;font-size:12px;line-height:1.5;color:#65512b}
+
+.footer{background:var(--green);color:#fff;padding:35px 0;margin-top:45px}
+
+.footer p{opacity:.85;line-height:1.7;font-size:13px}
+
+.footer strong{font-family:Georgia,serif;font-size:23px}
+
+.empty{text-align:center;color:var(--muted);padding:40px}
+
+.qty{display:flex;align-items:center;gap:8px}
+
+.qty button{border:0;border-radius:50%;width:25px;height:25px;background:#eee9df}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:white;padding:12px 18px;border-radius:999px;z-index:50;display:none;font-size:13px}
+
+@media(max-width:760px){
+
+.category-grid,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.choice-grid{grid-template-columns:1fr}
+
+.choice{min-height:190px}
+
+.head{min-height:68px}
+
+.brand{font-size:21px}
+
+.head-actions .btn{padding:9px 12px;font-size:12px}
+
+}
+
+@media(max-width:460px){
+
+.category-grid,.cards{grid-template-columns:1fr}
+
+.hero{padding-top:40px}
+
+.head-actions .hide-mobile{display:none}
+
+.modal{padding:19px}
+
+}
+
+.price-details{
+
+display:flex;
+
+flex-direction:column;
+
+gap:5px;
+
+}
+
+.saved-price{
+
+color:#16834a;
+
+font-size:14px;
+
+font-weight:600;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topline">K GLOW SKINCARE &amp; SPA · ILORIN, KWARA STATE</div>
+
+<header><div class="wrap head"><a class="brand brand-link" href="#" onclick="goHome();return false;" aria-label="KGlow Skincare and Spa home"><img class="site-logo" src="Kglow_logo.jpg.png" alt="KGlow Skincare &amp; Spa logo" onerror="this.style.display='none'"><span class="brand-fallback">KGlow <small>Skincare &amp; Spa</small></span></a><div class="head-actions"><button class="btn light small hide-mobile" onclick="goHome()">Home</button><button class="btn small" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button></div></div></header>
+
+<main>
+
+<section id="homeView">
+
+ <div class="hero"><div class="welcome-logo">
+
+  <img src="./kglow_logo.jpg.png" alt="KGlow Skincare & Spa logo">
+
+</div><div class="eyebrow">Welcome to</div><h1>Welcome to KGlow Skincare &amp; Spa</h1><p>Your glow, our care. Discover thoughtful skincare products and relaxing spa experiences created to help you feel refreshed and cared for.</p>
+
+ <div class="choice-grid wrap">
+
+  <article class="choice"><div class="tag">Skincare essentials</div><h2>Shop Products</h2><p>Explore our skincare products and shop your favourites at their regular prices.</p><button class="btn" onclick="showProductCategories()">Shop Products</button></article>
+
+  <article class="choice"><div class="tag">Relax · Refresh · Renew</div><h2>Spa</h2><p>Discover our spa treatments and choose the experience that suits you.</p><button class="btn" onclick="showSpaCategories(false)">Explore Spa</button></article>
+
+ </div></div>
+
+</section>
+
+
+
+<section id="spaCategories" class="section hidden"><div class="wrap"><div class="backline"><button class="back" id="spaBack" onclick="backFromSpa()">← Back</button><span class="pill" id="spaModeLabel"></span></div><div class="section-head"><div class="eyebrow">KGlow spa menu</div><h2 id="spaTitle">Spa Services</h2><p>Choose a category to explore treatments.</p></div><div class="category-grid" id="spaCategoryGrid"></div></div></section>
+
+<section id="spaItems" class="section hidden"><div class="wrap"><div class="backline"><button class="back" onclick="backToSpaCategories()">← All spa categories</button></div><div class="section-head"><div class="eyebrow" id="spaItemsEyebrow">Spa treatments</div><h2 id="spaItemsTitle"></h2></div><div class="cards" id="spaCards"></div></div></section>
+
+<section id="productCategories" class="section hidden"><div class="wrap"><div class="backline"><button class="back" onclick="goHome()">← Back to home</button></div><div class="section-head"><div class="eyebrow">KGlow skincare</div><h2>Shop by category</h2><p>Choose a category to explore our products and regular prices.</p></div><div class="category-grid" id="productCategoryGrid"></div></div></section>
+
+<section id="productItems" class="section hidden"><div class="wrap"><div class="backline"><button class="back" onclick="showProductCategories()">← All product categories</button></div><div class="section-head"><div class="eyebrow">Skincare products</div><h2 id="productItemsTitle"></h2></div><div class="cards" id="productCards"></div></div></section>
+
+</main>
+
+<div class="cart-float"><button class="btn" onclick="openCart()">View Cart <span class="cart-count" id="cartCountFloat">0</span></button></div>
+
+<div class="overlay" id="cartOverlay">
+
+  <div class="modal">
+
+    <button class="close" onclick="closeModal('cartOverlay')">×</button>
+
+    <h2>Your cart</h2>
+
+    <div id="cartContents"></div>
+
+    <div class="cart-row">
+
+      <strong>Total</strong>
+
+      <strong id="cartTotal">₦0</strong>
+
+    </div>
+
+    <button class="btn" style="width:100%;margin-top:16px" onclick="openCheckout()">Continue to checkout</button>
+
+  </div>
+
+</div>
+
+<div class="overlay" id="checkoutOverlay">
+
+  <div class="modal">
+
+    <button class="close" onclick="closeModal('checkoutOverlay')">×</button>
+
+    <h2>Checkout</h2>
+
+    <div id="checkoutSummary"></div>
+
+    <div class="account">
+
+      <strong>Payment details</strong><br>
+
+      Bank: Access Bank<br>
+
+      Account name: AJIBOLA Kafayat OLAJUMOKE<br>
+
+      Account number: 1224510234
+
+    </div>
+
+    <div id="appointmentFields" class="hidden">
+
+      <label for="appointmentDate">Spa appointment date</label>
+
+      <input id="appointmentDate" type="date">
+
+    </div>
+
+    <div id="deliveryChoice" class="hidden">
+
+  <label for="deliveryType">Order method</label>
+
+  <select id="deliveryType" onchange="toggleDeliveryFields()">
+
+    <option value="Pickup">Pickup</option>
+
+    <option value="Delivery">Delivery</option>
+
+  </select>
+
+  <div id="deliveryFields" class="hidden">
+
+    <label for="customerName">Customer's Name</label>
+
+    <input id="customerName" autocomplete="name" placeholder="Enter your name">
+
+    <label for="customerPhone">Contact phone number (to be written on the package)</label>
+
+    <input id="customerPhone" type="tel" placeholder="Enter your phone number">
+
+    <label for="customerAddress">Delivery Address</label>
+
+    <input id="customerAddress" placeholder="Enter your delivery address">
+
+  </div>
+
+  <div id="pickupFields" class="hidden">
+
+    <label for="pickupName">Name for Package Label</label>
+
+    <input id="pickupName" placeholder="Enter the name for the package">
+
+    <label for="pickupDate">Preferred Pickup Date</label>
+
+    <input id="pickupDate" type="date">
+
+  </div>
+
+</div>
+  
+
+    <p class="notice">
+
+      After WhatsApp opens, attach your payment receipt in the chat before sending your order. The website cannot automatically attach a receipt to WhatsApp.
+
+    </p>
+
+    <button class="btn" style="width:100%;margin-top:15px" onclick="sendProductOrder()">I've Made Payment</button>
+
+  </div>
+
+</div><div class="overlay" id="bookingOverlay"><div class="modal"><button class="close" onclick="closeModal('bookingOverlay')">×</button><h2>Book a spa treatment</h2><div id="bookingService" class="account"></div><label for="bookingPhone">Your phone number</label><input id="bookingPhone" type="tel" placeholder="Enter your phone number"><p class="muted">We'll open WhatsApp with your selected service and booking details. Please attach your payment receipt in the WhatsApp chat.</p><div class="account"><strong>Payment details</strong><br>Access Bank<br>AJIBOLA Kafayat OLAJUMOKE<br>1224510234</div><button class="btn" style="width:100%" onclick="sendBooking()">Continue to WhatsApp</button></div></div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer"><div class="wrap"><strong>KGlow Skincare &amp; Spa</strong><p>Taiwo Isale, beside Folix Print, opposite CAC Church,<br>Ilorin, Kwara State, Nigeria.</p><p>WhatsApp: +234 810 738 0633<br>Email: ajibolaolajumoke14@gmail.com<br>Instagram: @K_glowskincare_spa</p><p>© <span id="year"></span> KGlow Skincare &amp; Spa. All rights reserved.</p></div></footer>
+<script>
+const WHATSAPP='2348107380633';
+const money=n=>'₦'+Number(n).toLocaleString('en-NG');
+
+const products=[
+['3D Whitening Face Cream','Face Creams',7000,'3d whitening face cream .PNG'],
+['Treatment Face Cream','Face Creams',6000,'Treatment face cream .PNG'],
+['Ultra Lighten Face Cream','Face Creams',6000,'Lightening face cream .PNG'],
+['3D Whitening Body Lotion Big','Body Lotions',17000,'3d whitening body lotion (big size).PNG'],
+['3D Body Lotion Small','Body Lotions',8500,'3d body lotion (small size).PNG'],
+['Snow Whitening Body Lotion','Body Lotions',10000,'Snow whitening body lotion .PNG'],
+['Ultra Lightening Body Lotion','Body Lotions',10000,'Ultra Lightening body lotion .PNG'],
+['Caramel Body Butter','Body Butters',10000,'Caramel body butter .PNG'],
+['Tender Glow Baby Butter','Body Butters',10000,'Tender glow.PNG.PNG'],
+ ['Exfoliating Lotion','Skin Renewing',15000,'Exfoliating lotion .PNG'],
+['Treatment Face Soap','Face Soaps',3500,'Treatment face soap .PNG'],
+['Lightening Face Soap','Face Soaps',4000,'Lightening face soap .PNG'],
+['Long Acne Face Soap','Face Soaps',4000,'Long acne face soap.PNG'],
+['3D Face Wash','Face Washes',6000,'3d face wash .PNG'],
+['Gold Face Wash Small','Face Washes',5000,'Gold Face wash (small size).PNG'],
+['Gold Face Wash Big','Face Washes',10000,'Gold face wash (big size).PNG'],
+['Turmeric Bar Soap','Body Soaps',5000,'Tumeric bar soap .PNG'],
+['Lightening Herbal Black Soap','Body Soaps',7000,'Lightening herbal black soap .PNG'],
+['3D Malato Whitening Soap','Body Soaps',8000,'3d Malato whitening  soap .PNG'],
+['Shower Gel Big','Shower Gels',10000,'Shower gel big size .PNG'],
+['Shower Gel Small','Shower Gels',5000,'Shower gel (small).PNG'],
+['Exfoliating Face & Body Scrub Small','Face & Body Scrubs',4000,'Exfoliating face&body scrub (small size) .PNG'],
+['Exfoliating Body & Face Scrub Big','Face & Body Scrubs',6000,'Exfoliating body & face scrub (big size).PNG'],
+['Even Tone Brightening Body Scrub (Big)','Face & Body Scrubs',10000,'Even tone brightening body scrub (big).PNG'],
+['Even Tone Brightening Body Scrub (Small)','Face & Body Scrubs',5000,'Even tone brightening body scrub (small).PNG'], 
+ ['Glow Body Oil Small','Face & Body Oils',3500,'Glow body oil (small size).PNG'],
+['Glow Body Oil Big','Face & Body Oils',7000,'Glow body oil 100ml (big size).PNG'],
+['Vitamin C Oil','Face & Body Oils',5000,'Vitamin c oil .PNG'],
+['Lightening Glow Oil','Face & Body Oils',10000,'KGlow-Lightening-Glow-Oil.jpeg'],
+['Barrier Repair Moisturizer','Face Moisturisers',10000,'Barrier repair Moisturizer .PNG'],
+['Face Gel','Face Gels',5000,'Face gel .PNG'],
+['Rose Essence Toner Small','Toners & Cleansers',7000,'Rose essence toner (small size).PNG'],
+['Rose Essence Toner Big','Toners & Cleansers',14000,'Rose essence toner 100ml (big size).PNG'],
+['Herbal Cleansing Toner Small','Toners & Cleansers',5000,'Herbal cleansing toner (small size).PNG'],
+['Herbal Cleansing Toner Big','Toners & Cleansers',10000,'Herbal cleansing toner (big size).PNG'],
+['Allure Mud Mask','Face Masks',6000,'Allure mud mask .PNG'],
+['Acne Mud Mask','Face Masks',6000,'Acne mud mask .PNG'],
+['Detox Clay Mask','Face Masks',5000,'Detox Clay Mask.PNG'],
+['Pink Lip Balm','Lip Care',3000,'Pink lip balm .PNG'],
+['Pink Lip Scrub','Lip Care',2000,'Pink lip scrub .PNG'],
+['Peeling Quality Solution','Dark Knuckles',7000,'peeling Quality solution .PNG'],
+['Knuckles Fade Off Cleanser','Dark Knuckles',7000,'Knuckles fade off cleanser .PNG'],
+['Stretch Mark Cream','Stretch Mark Care',7000,'Stretch mark cream .PNG']
+];
+
+const spa = [
+  {
+    name: "Body Massage",
+    items: [
+      [
+        "Swedish Massage",
+        "30 / 60 minutes",
+        20000,
+        "A gentle, full body massage for deep rest. Long, smooth strokes and light to medium pressure to ease tension, calm stress, and leave you feeling soft and rested. Perfect for first time guests or anyone who needs to slow down."
+      ],
+      [
+        "Deep Tissue Massage",
+        "30 / 60 minutes",
+        20000,
+        "A slow, firm massage for stubborn tension and knots. Deep pressure on back, neck, and shoulders to release tightness that has been there a long time. Best for stiff muscles and lower back tension."
+      ],
+      [
+        "Hot Stone Massage",
+        "30 / 60 minutes",
+        20000,
+        "A warm, deeply relaxing massage using smooth heated stones. Gentle warmth softens tight muscles and calms the body, without firm pressure. Perfect if you feel cold, tired, or very stiff."
+      ]
+    ]
+  },
+
+  {
+    name: "Body Wash & Body Polish",
+    items: [
+      [
+        "Deep Hydrating Body Wash",
+        "",
+        30000,
+        "A warm, relaxing spa ritual for soft, deeply hydrated skin. Your body is cleansed gently with warm water using slow, soothing strokes. The treatment softens dry, rough, and dull skin and leaves you feeling calm, fresh, and renewed. Perfect if your skin feels dry, tight, or tired, or if you want to relax before a massage or facial. Finished with a warm towel wrap and a light moisturising finish to lock in softness."
+      ],
+      [
+        "Moroccan Body Polish",
+        "",
+        35000,
+        "Our Moroccan Body Polish is a relaxing spa treatment that gently removes dull, rough skin and uneven skin tone through Moroccan ritual bath and steam, leaving your body feeling silky, fresh, and renewed instantly. It is perfect if your skin needs care, feels rough, dull, or uneven."
+      ],
+      [
+        "Hammam Body Bath and Polish",
+        "",
+        40000,
+        "Reveal a brighter, more luminous look. This is our signature ritual for skin that looks dull and tired. In one relaxing session, your skin is left feeling silky smooth, looking brighter and more even, with a fresh, radiant glow that you can see and feel. Perfect for dull skin, uneven tone, dark patches, and rough texture. Perfect before a special occasion, a photoshoot, or whenever you want to feel refreshed."
+      ]
+    ]
+  },
+
+  {
+    name: "Facials",
+    items: [
+      [
+        "Classic Facial",
+        "",
+        12000,
+        "For clean, fresh, healthy skin. Leaves your skin feeling clean, soft, smooth, and refreshed, with a natural glow. Perfect for a regular skin reset."
+      ],
+      [
+        "LED Therapy Facial",
+        "",
+        17000,
+        "A non invasive facial treatment that uses light technology to improve the appearance of the skin. It is recommended for dull, uneven, congested, and breakout prone skin, as well as for clients seeking to support overall skin health and radiance."
+      ],
+      [
+        "Dermaplaning Facial",
+        "",
+        20000,
+        "Gently removes fine vellus hair, commonly known as peach fuzz, and dull surface skin. Leaves skin feeling silky smooth, looking brighter, more even, and refreshed."
+      ],
+      [
+        "Vampire Infusion Facial",
+        "",
+        20000,
+        "An advanced facial for deeper skin renewal. This facial uses an artificial blood plasma to help improve the appearance of dull, tired, uneven skin, fine lines and hyperpigmentation. The plasma is applied to the skin to support a fresher, smoother, more radiant look over time. Perfect if your skin looks tired, dull, or uneven, or if you want a deeper glow that lasts."
+      ],
+      [
+        "Microneedling Facial",
+        "",
+        20000,
+        "A clinical skin renewal treatment for visibly smoother, firmer, and more even skin. Ideal for fine lines, acne marks, uneven texture, and dull complexion. This treatment supports natural skin renewal, leaving the skin looking refreshed, refined, and radiant over time."
+      ],
+      [
+        "High Frequency Facial",
+        "",
+        20000,
+        "A professional treatment for acne prone skin. Helps calm breakouts, reduce redness, dry active pimples, control oil, and support clearer skin over time. Ideal for oily skin, clogged pores, and recurring acne."
+      ],
+      [
+        "Deep Cleansing Facial",
+        "",
+        25000,
+        "A deep clean for clogged, breakout prone skin. Helps clear inner pimples, blackheads, and whiteheads. Unclogs pores, removes buildup and excess oil, and leaves skin feeling clean, soft, and fresh. Ideal for oily, congested, and breakout prone skin."
+      ]
+    ]
+  },
+
+  {
+    name: "Manicure & Pedicure",
+    items: [
+      [
+        "Classic Pedicure",
+        "",
+        7000,
+        "Your feet carry you through everything. It is time they are cared for like they matter. Unravel cracked feet and reduce calluses while leaving your feet soft, smooth, fresh and beautifully cared for."
+      ],
+      [
+        "Classic Manicure",
+        "",
+        3000,
+        "Soft, smooth, neat hands that look clean, fresh, and beautifully cared for. Nails shaped to perfection, skin soft to touch, and a finish that makes every gesture look elegant. Hands that speak luxury before you do."
+      ],
+      [
+        "Mani-Pedi Set",
+        "",
+        10000,
+        "Our Mani-Pedi Set is the complete care for your hands and feet in one relaxing session."
+      ],
+      [
+        "Petal Jelly Pedicure",
+        "",
+        10000,
+        "This is luxury in its softest form. Our Petal Jelly Pedicure is a warm, silky soak with soft petals, made to pamper your feet like never before. Your feet come out feeling extra soft, smooth, and deeply relaxed, with a fresh, beautiful glow."
+      ],
+      [
+        "Margarita Feet Wash",
+        "",
+        15000,
+        "Made specially for the upper skin of the feet. This is for the part everybody sees. The part that gets dark, dry, and dull from sun, dust, and shoes. Our Margarita Feet Wash leaves the upper skin of your feet looking brighter, smoother, and fresher. Soft to touch, clean, even, and beautifully cared for. Perfect if the top of your feet looks darker than the rest of your skin, or if you want to wear open shoes with confidence."
+      ]
+    ]
+  },
+
+  {
+    name: "Teeth Whitening packages",
+    items: [
+      [
+        "Pearl White",
+        "20 minutes",
+        20000,
+        "1–2 shades whiter (results vary per person). Perfect if your teeth look cleaner, fresher, and naturally brighter, and you want to enhance your smile by just a shade."
+      ],
+      [
+        "Ultimate White",
+        "30 minutes",
+        30000,
+        "2–4 shades whiter (results vary by person). Best for light and moderate stains from tea, coffee, and smoking. Heavy or deep stains may need more sessions."
+      ],
+      [
+        "Diamond White",
+        "40 minutes",
+        40000,
+        "5–10 shades whiter (results vary per person). For people with deep to heavy surface stains from tea, coffee, wine, or smoking, where the stain is on the outside of the tooth."
+      ]
+    ]
+  },
+
+  {
+    name: "Teeth Scaling & Polishing",
+    items: [
+      [
+        "Essential Teeth Scaling",
+        "",
+        20000,
+        "Removes tartar and plaque from the inside out. Leaves teeth smooth and fresh."
+      ],
+      [
+        "Classic Scale and Polish",
+        "",
+        30000,
+        "Scaling and Polishing Only. For clean, fresh teeth without whitening. Best for light tartar, fresh breath, and a clean feeling. Your teeth will feel smooth and look cleaner and fresher. Light surface stains will look lighter."
+      ],
+      [
+        "Signature Clean",
+        "",
+        60000,
+        "This is a 3-in-1 package that involves teeth whitening, teeth scaling and teeth polishing."
+      ]
+    ]
+  }
+
+];
+</script>
+<script>
+let cart=[],currentSpaCategory='';
+const sections=['homeView','spaCategories','spaItems','productCategories','productItems'];
+function showOnly(id){sections.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){showOnly('homeView')}
+
+
+function safe(value){
+  return String(value).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+
+function showProductCategories(){
+  const categories=[...new Set(products.map(p=>p[1]))];
+
+  document.getElementById('productCategoryGrid').innerHTML=categories.map(category=>
+    `<button class="category" onclick="showProductItems('${safe(category)}')">
+      <strong>${category}</strong>
+      <span>${products.filter(p=>p[1]===category).length} products · View products →</span>
+    </button>`
+  ).join('');
+
+  showOnly('productCategories');
+}
+
+function showProductItems(category){
+  document.getElementById('productItemsTitle').textContent=category;
+
+  document.getElementById('productCards').innerHTML=products
+    .filter(p=>p[1]===category)
+    .map(p=>{
+      const [name,cat,price,file]=p;
+
+      return `<article class="card">
+        <img src="${file}" alt="${name}" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-body">
+          <h3>${name}</h3>
+          <div class="price">${money(price)}</div>
+          <button class="btn" onclick="addToCart('${safe(name)}',${price},${price})">Add to Cart</button>
+        </div>
+      </article>`;
+    }).join('');
+
+  showOnly('productItems');
+}
+
+function showSpaCategories(){
+  document.getElementById('spaModeLabel').textContent='Regular prices';
+  document.getElementById('spaTitle').textContent='KGlow Spa Experience';
+  document.getElementById('spaBack').textContent='← Back to home';
+
+  document.getElementById('spaCategoryGrid').innerHTML=spa.map(c=>
+    `<button class="category" onclick="showSpaCategory('${safe(c.name)}')">
+      <strong>${c.name}</strong>
+      <span>${c.items.length} treatments · View services →</span>
+    </button>`
+  ).join('');
+
+  showOnly('spaCategories');
+}
+
+function showSpaCategory(name){
+  if(name==='Teeth Whitening'){
+    showSpaNotice(
+      'Good to know',
+      'Teeth whitening is not suitable for everyone. Please let us know when booking if you are pregnant, have sensitive teeth, gum pain, cavities, or recent dental work. If you have any dental concerns, please check with your dentist first. Some sensitivity after whitening is normal and usually settles quickly.',
+      ()=>showSpaItems(name)
+    );
+    return;
+  }
+
+  showSpaItems(name);
+}
+
+function showSpaNotice(title,message,callback){
+  let old=document.getElementById('spaNoticeOverlay');
+  if(old)old.remove();
+
+  let overlay=document.createElement('div');
+  overlay.id='spaNoticeOverlay';
+  overlay.className='overlay show';
+  overlay.innerHTML=`
+    <div class="modal">
+      <h2>${title}</h2>
+      <p>${message}</p>
+      <button class="btn" id="spaNoticeConfirm" style="width:100%">Got it</button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById('spaNoticeConfirm').onclick=()=>{
+    overlay.remove();
+    if(callback)callback();
+  };
+}
+function backToSpaCategories(){
+  showOnly('spaCategories');
+}
+function backFromSpa(){
+  goHome();
+}
+
+function spaImage(category,index){
+  const images={
+    "Body Massage":[
+      "Swedish-Massage.jpg.jpg",
+      "Deep-Tissue-Massage.jpg.jpg",
+      "Hot-Stone-Massage.jpg.jpg"
+    ],
+    "Body Wash & Body Polish":[
+      "Deep-Hydrating-Wash.jpg.jpg",
+      "Moroccan-Body-Polish.jpg.PNG",
+      "Hammam-Body-Bath-and-Polish.jpg.JPG"
+    ],
+    "Facials":[
+      "Classic-facial.jpg.jpg",
+      "Led-Therapy-Facial.jpg.jpg",
+      "Dermaplanning-facials.jpg.jpg",
+      "Vampire-Infusion-Facial.jpg.jpg",
+      "Micro-Needing-Facials.jpg.jpg",
+      "High-Frequency-Facials.jpg.jpg",
+      "Deep-Cleansing-Facials.jpg.jpg"
+    ],
+    "Manicure & Pedicure":[
+      "Classic-Leg-wash.jpg.jpg",
+      "Classic-Manicure.jpg.jpg",
+      "Mani-Pedi-Set.jpg.jpg",
+      "Jelly Pedicure.jpg.jpg",
+      "Magarita-Leg-wash.jpg.jpg"
+    ],
+    "Teeth Whitening":[
+      "Teeth-Whitening-(Per-Session).jpg.jpg",
+      "Platinum-Whitening.jpg.jpg",
+      "Diamond-Whitening.jpg.jpg"
+    ],
+    "Teeth Scaling & Polishing":[
+      "Essential-Teeth-Scaling.jpg.jpg",
+      "Classic-Scale-and-Polish.jpg.jpg",
+      "Signature-Clean.jpg.jpg"
+    ]
+  };
+
+  return images[category]?.[index]||"";
+}
+
+function showSpaItems(name){
+  currentSpaCategory=name;
+
+  let cat=spa.find(x=>x.name===name);
+  if(!cat)return;
+
+  document.getElementById('spaItemsTitle').textContent=name;
+  document.getElementById('spaItemsEyebrow').textContent=
+    'KGlow Spa Experience · Regular prices';
+
+  let intro='';
+
+  if(name==='Facials'){
+    intro=`
+      <div class="account">
+        <h3>Facial Services</h3>
+        <p>Your face tells your story first. It deserves more than a quick wash.</p>
+        <p>At Kglow Skincare and Spa, our facials are calm, gentle, and made for your skin type. Whether your skin is dry, oily, dull, sensitive, or breaking out, we have a facial that will leave you feeling clean, fresh, and confident.</p>
+        <p>Every facial is done in a quiet, relaxing room, with time to breathe and rest.</p>
+        <p>Choose your facial below and book your session.</p>
+      </div>`;
+  }
+
+  if(name==='Teeth Scaling & Polishing'){
+    intro=`
+      <div class="account">
+        <p>Teeth scaling is different from teeth whitening. Scaling removes tartar and plaque that brushing cannot remove from the outside and inside of the tooth.</p>
+        <p>Polishing smooths your teeth after scaling. Your teeth feel clean, smooth, and fresh.</p>
+      </div>`;
+  }
+
+  document.getElementById('spaCards').innerHTML=
+    intro+cat.items.map((s,i)=>{
+      let price=s[2];
+      let finalPrice=price;
+
+      return `<article class="card">
+        <img src="${spaImage(name,i)}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-body">
+          <span class="pill">${s[1]||name}</span>
+          <h3>${s[0]}</h3>
+          <p class="desc">${s[3]}</p>
+          <div class="price">
+            ${money(price)}
+          </div>
+          <button class="btn" onclick="handleSpaAction('${safe(s[0])}',${finalPrice},${price})">
+            Add to Cart
+          </button>
+          <button class="btn" style="margin-top:8px;background:#315b43" onclick="handleSpaAction('${safe(s[0])}',${finalPrice},${price})">
+            Book This Treatment
+          </button>
+        </div>
+      </article>`;
+    }).join('');
+
+  showOnly('spaItems');
+}
+
+function handleSpaAction(name,price,original){
+  let note='';
+
+  if(currentSpaCategory==='Facials'){
+    note='Please Note: This treatment may not be suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel. Please discuss any skin concerns with a qualified skincare professional first.';
+
+    if(name==='Vampire Infusion Facial'){
+      note+=' Please discuss suitability with a qualified professional before booking.';
+    }
+
+    if(name==='Microneedling Facial'){
+      note+=' Please discuss suitability with a qualified professional before booking, especially during pregnancy or if you have a skin infection or active cold sores.';
+    }
+
+    if(name==='High Frequency Facial'){
+      note+=' Please discuss suitability with a qualified professional if you are pregnant or have a pacemaker, metal implants, or epilepsy.';
+    }
+  }
+
+  if(note){
+    showSpaNotice('Please Note',note,()=>addSpaToCart(name,price,original));
+  }else{
+    addSpaToCart(name,price,original);
+  }
+}
+
+function addSpaToCart(name,price,original){
+  let found=cart.find(x=>x.name===name&&x.type==='spa');
+
+  if(found){
+    found.qty++;
+  }else{
+    cart.push({name,price,original,qty:1,type:'spa'});
+  }
+
+  updateCart();
+  toast(name+' added to cart');
+}
+
+function addToCart(name,price,original){
+  let found=cart.find(x=>x.name===name&&x.type==='product');
+
+  if(found){
+    found.qty++;
+  }else{
+    cart.push({name,price,original,qty:1,type:'product'});
+  }
+
+  updateCart();
+  toast(name+' added to cart');
+}
+
+function updateCart(){
+  let count=cart.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartCountFloat').textContent=count;
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('show');
+}
+
+function renderCart(){
+  let el=document.getElementById('cartContents');
+
+  if(!cart.length){
+    el.innerHTML='<div class="empty">Your cart is empty.</div>';
+    document.getElementById('cartTotal').textContent=money(0);
+    return;
+  }
+
+  el.innerHTML=cart.map((x,i)=>`
+    <div class="cart-row">
+      <div>
+        <strong>${x.name}</strong>
+        <br>
+        <span class="muted">${x.type==='spa'?'Spa treatment':'Skincare product'} · ${money(x.price)} each</span>
+        <div class="qty">
+          <button onclick="changeQty(${i},-1)">−</button>
+          ${x.qty}
+          <button onclick="changeQty(${i},1)">+</button>
+          <button class="back" onclick="removeCart(${i})">Remove</button>
+        </div>
+      </div>
+      <strong>${money(x.price*x.qty)}</strong>
+    </div>
+  `).join('');
+
+  document.getElementById('cartTotal').textContent=
+    money(cart.reduce((a,b)=>a+b.price*b.qty,0));
+}
+
+function changeQty(i,d){
+  cart[i].qty+=d;
+  if(cart[i].qty<=0)cart.splice(i,1);
+  updateCart();
+  renderCart();
+}
+
+function removeCart(i){
+  cart.splice(i,1);
+  updateCart();
+  renderCart();
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+}
+
+
+function openCheckout(){
+  if(!cart.length){
+    toast('Your cart is empty');
+    return;
+  }
+
+  closeModal('cartOverlay');
+
+  let hasSpa=cart.some(x=>x.type==='spa');
+  let hasProducts=cart.some(x=>x.type==='product');
+
+  document.getElementById('appointmentFields').classList.toggle('hidden',!hasSpa);
+  document.getElementById('deliveryChoice').classList.toggle('hidden',!hasProducts);
+
+  if(hasProducts){
+    toggleDeliveryFields();
+  }
+
+  document.getElementById('checkoutSummary').innerHTML=
+    cart.map(x=>`
+      <div class="cart-row">
+        <span>${x.name} × ${x.qty}</span>
+        <strong>${money(x.price*x.qty)}</strong>
+      </div>
+    `).join('')+
+    `<div class="cart-row"><strong>Total</strong><strong>${money(cart.reduce((a,b)=>a+b.price*b.qty,0))}</strong></div>`;
+
+  document.getElementById('checkoutOverlay').classList.add('show');
+}
+
+
+function toggleDeliveryFields(){
+  let choice=document.getElementById('deliveryType').value;
+
+  document.getElementById('deliveryFields')
+    .classList.toggle('hidden',choice!=='Delivery');
+
+  document.getElementById('pickupFields')
+    .classList.toggle('hidden',choice!=='Pickup');
+}
+
+
+
+function sendProductOrder(){
+  if(!cart.length)return;
+
+  let hasSpa=cart.some(x=>x.type==='spa');
+  let hasProducts=cart.some(x=>x.type==='product');
+
+  let appointment='';
+
+  if(hasSpa){
+    let date=document.getElementById('appointmentDate').value;
+
+    if(!date){
+      toast('Please choose your spa appointment date');
+      return;
+    }
+
+    appointment='\nAppointment date: '+date;
+  }
+
+  let collection='';
+
+  if(hasProducts){
+    let method=document.getElementById('deliveryType').value;
+
+    if(method==='Delivery'){
+      let n=document.getElementById('customerName').value.trim();
+      let p=document.getElementById('customerPhone').value.trim();
+      let a=document.getElementById('customerAddress').value.trim();
+
+      if(!n||!p||!a){
+        toast('Please complete all delivery details');
+        return;
+      }
+
+      collection=`\nCollection method: Delivery
+Name: ${n}
+Contact phone number (to be written on package): ${p}
+Delivery address: ${a}`;
+
+    }else{
+      let n=document.getElementById('pickupName').value.trim();
+      let d=document.getElementById('pickupDate').value;
+
+      if(!n||!d){
+        toast('Please complete all pickup details');
+        return;
+      }
+
+      collection=`\nCollection method: Pickup
+Name for package label: ${n}
+Preferred pickup date: ${d}`;
+    }
+  }
+
+  let lines=cart.map(x=>
+    `- ${x.name} × ${x.qty}: ${money(x.price*x.qty)} (${x.type==='spa'?'Spa treatment':'Skincare product'})`
+  ).join('\n');
+
+  let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+
+  let msg=`Hello KGlow Skincare and Spa,
+
+I have completed payment for my order. Please find my order and booking details below.
+
+${lines}
+
+Total: ${money(total)}${appointment}${collection}
+
+Kindly attach and send your payment receipt here on WhatsApp to enable payment verification and order validation.
+
+Your order or spa booking will be confirmed once payment has been successfully verified.`;
+
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+
+let selectedBooking=null;
+
+function openBooking(name,price,original){
+  addSpaToCart(name,price,original);
+}
+
+function sendBooking(){
+  toast('Your spa treatment is in the cart. Continue to checkout to choose your appointment date.');
+}
+
+function toast(t){
+  let e=document.getElementById('toast');
+  e.textContent=t;
+  e.style.display='block';
+  setTimeout(()=>e.style.display='none',2200);
+}
+
+document.querySelectorAll('.overlay').forEach(o=>
+  o.addEventListener('click',e=>{
+    if(e.target===o)o.classList.remove('show');
+  })
+);
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.overlay.show').forEach(x=>x.classList.remove('show'));
+  }
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+updateCart();
+</script>
+</body>
+</html>
+
